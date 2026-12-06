@@ -236,10 +236,9 @@ main { position: relative; isolation: isolate; overflow: hidden; }
     video.hidden = true;
     cover.hidden = false;
   });
-  video.addEventListener('error', () => {
-    if (location.protocol !== 'file:') video.src = './видео я .mp4';
-  }, { once: true });
-  video.src = './nina.mp4';
+  video.src = location.hostname === 'polyams140301-code.github.io'
+    ? './%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D1%8F%20.mp4'
+    : './nina.mp4';
 </script>
 </body>
 </html>
