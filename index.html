@@ -236,6 +236,9 @@ main { position: relative; isolation: isolate; overflow: hidden; }
     video.hidden = true;
     cover.hidden = false;
   });
+  video.addEventListener('error', () => {
+    if (location.protocol !== 'file:') video.src = './видео я .mp4';
+  }, { once: true });
   video.src = './nina.mp4';
 </script>
 </body>
