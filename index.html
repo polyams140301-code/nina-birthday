@@ -235,8 +235,19 @@ main { position: relative; isolation: isolate; overflow: hidden; }
   video.addEventListener('error', () => {
     video.hidden = true;
     cover.hidden = false;
+    cover.querySelector('.note').textContent = 'Видео недоступно. Обновите страницу.';
   });
-  video.src = location.hostname === 'polyams140301-code.github.io'
+  const isPublicSite = location.hostname === 'polyams140301-code.github.io';
+  let isSecondVideo = false;
+  video.addEventListener('ended', () => {
+    if (isSecondVideo) return;
+    isSecondVideo = true;
+    video.src = isPublicSite ? './%D0%B0%D0%BD%D1%8F%20%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.mp4' : './anya.mp4';
+    video.play().catch(() => {
+      // The native play button remains available if autoplay is blocked.
+    });
+  });
+  video.src = isPublicSite
     ? './%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D1%8F%20.mp4'
     : './nina.mp4';
 </script>
