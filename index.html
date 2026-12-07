@@ -238,18 +238,21 @@ main { position: relative; isolation: isolate; overflow: hidden; }
     cover.querySelector('.note').textContent = 'Видео недоступно. Обновите страницу.';
   });
   const isPublicSite = location.hostname === 'polyams140301-code.github.io';
-  let isSecondVideo = false;
+  const playlist = [
+    isPublicSite ? './%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D1%8F%20.mp4' : './nina.mp4',
+    isPublicSite ? './%D0%B0%D0%BD%D1%8F%20%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.mp4' : './anya.mp4',
+    isPublicSite ? './iulia-pozdravlenie_vJmJlA5R.mp4' : './yulia.mp4'
+  ];
+  let videoIndex = 0;
   video.addEventListener('ended', () => {
-    if (isSecondVideo) return;
-    isSecondVideo = true;
-    video.src = isPublicSite ? './%D0%B0%D0%BD%D1%8F%20%D0%BF%D0%BE%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.mp4' : './anya.mp4';
+    if (videoIndex + 1 === playlist.length) return;
+    videoIndex += 1;
+    video.src = playlist[videoIndex];
     video.play().catch(() => {
       // The native play button remains available if autoplay is blocked.
     });
   });
-  video.src = isPublicSite
-    ? './%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D1%8F%20.mp4'
-    : './nina.mp4';
+  video.src = playlist[videoIndex];
 </script>
 </body>
 </html>
